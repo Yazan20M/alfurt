@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مدرسة الفرات التعليمية | Furat Educational School</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- QR Code Library -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2ecc71;
+            --accent-color: #f39c12;
+            --light-color: #f5f5f5;
+            --dark-color: #333;
+            --transition: all 0.3s ease;
+            
+            /* ألوان الوضع الداكن */
+            --dark-bg: #1a1a1a;
+            --dark-card: #2d2d2d;
+            --dark-text: #f0f0f0;
+            --dark-border: #444;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: var(--dark-color);
+            line-height: 1.6;
+            transition: var(--transition);
+        }
+        
+        body.dark-mode {
+            background-color: var(--dark-bg);
+            color: var(--dark-text);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* التصميم للشريط العلوي */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        body.dark-mode header {
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px; /* Replaced margin-left for better control */
+        }
+        
+        .logo i {
+            font-size: 2rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin: 0 5px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            transition: var(--transition);
+            font-weight: 600;
+            position: relative;
+        }
+        
+        nav ul li a:hover, 
+        nav ul li a.active {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Improved active link indicator */
+        nav ul li a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70%;
+            height: 3px;
+            background-color: var(--accent-color);
+            border-radius: 2px;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+        }
+        
+        /* زر تغيير اللغة */
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .language-btn, .theme-toggle {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px; /* Replaced margin-left */
+        }
+        
+        .language-btn:hover, .theme-toggle:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        /* تصميم الأقسام العامة */
+        section {
+            padding: 4rem 0;
+            display: none; /* Sections are hidden by default */
+        }
+        
+        section.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        body.dark-mode .section-title {
+            color: var(--secondary-color);
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            border-radius: 2px;
+        }
+        
+        /* تصميم الصفحة الرئيسية */
+        .hero {
+            background: linear-gradient(rgba(52, 152, 219, 0.8), rgba(46, 204, 113, 0.8)), url('https://www.transparenttextures.com/patterns/clean-textile.png');
+            color: white;
+            text-align: center;
+            padding: 6rem 0;
+            border-radius: 0 0 25px 25px;
+            margin-bottom: 2rem;
+        }
+        
+        body.dark-mode .hero {
+             background: linear-gradient(rgba(26, 26, 26, 0.8), rgba(45, 45, 45, 0.8)), url('https://www.transparenttextures.com/patterns/dark-denim-3.png');
+        }
+        
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.3);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(243, 156, 18, 0.3);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 6px 15px rgba(243, 156, 18, 0.4);
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            border-bottom: 4px solid var(--primary-color);
+        }
+        
+        body.dark-mode .feature-card {
+            background: var(--dark-card);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            border-bottom-color: var(--secondary-color);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        body.dark-mode .feature-card:hover {
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+        }
+        
+        .feature-card i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .feature-card h3 {
+            margin-bottom: 1rem;
+            color: var(--dark-color);
+        }
+        
+        body.dark-mode .feature-card h3 {
+            color: var(--dark-text);
+        }
+        
+        /* قسم التبرع */
+        /* QR code للتبرع */
+        .donation-qr {
+            text-align: center;
+            margin: 2rem 0;
+            padding: 1.5rem;
+            background: var(--light-color);
+            border-radius: 10px;
+        }
+        
+        body.dark-mode .donation-qr {
+            background: var(--dark-bg);
+        }
+        
+        .qr-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+            align-items: start;
+        }
+        
+        .qr-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        body.dark-mode .qr-item {
+            background: var(--dark-card);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .qr-item h4 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+        
+        body.dark-mode .qr-item h4 {
+            color: var(--secondary-color);
+        }
+        
+        .qr-code {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto;
+            background: white;
+            padding: 10px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .qr-code img {
+            border-radius: 5px;
+        }
+        
+        .qr-desc {
+            margin-top: 1rem;
+            font-size: 0.8rem;
+            color: #666;
+            word-break: break-all;
+        }
+        
+        body.dark-mode .qr-desc {
+            color: #ccc;
+        }
+        
+        /* خريطة جوجل */
+        .map-container {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            height: 400px;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* الفوتر */
+        footer {
+            background: #2c3e50;
+            color: white;
+            padding: 3rem 0 1rem;
+            margin-top: 3rem;
+        }
+
+        body.dark-mode footer {
+            background: var(--dark-card);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--accent-color);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent-color);
+            padding-right: 5px;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* التصميم المتجاوب */
+        @media (max-width: 992px) {
+            .header-content {
+                position: relative;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .logo {
+                width: 100%;
+                justify-content: center;
+                margin-bottom: 1rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+                position: absolute;
+                left: 15px; /* RTL right */
+                top: 50%;
+                transform: translateY(-50%);
+            }
+            .header-content {
+                flex-direction: column;
+            }
+            nav {
+                display: none;
+                width: 100%;
+                margin-top: 1rem;
+                background: rgba(0,0,0,0.1);
+                border-radius: 5px;
+                padding: 10px 0;
+            }
+            nav.show {
+                display: block;
+            }
+            nav ul {
+                flex-direction: column;
+            }
+            nav ul li {
+                width: 100%;
+                margin: 5px 0;
+            }
+            nav ul li a {
+                display: block;
+                text-align: center;
+            }
+            nav ul li a.active::after {
+                display: none; /* Hide indicator on mobile dropdown */
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .hero p {
+                font-size: 1rem;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+            .header-controls {
+                margin: 10px 0;
+            }
+            .qr-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* باقي الأنماط (الأنشطة، الطلاب، إلخ) تبقى كما هي من الملف الأصلي */
+        /* تصميم قسم من نحن */
+        .about-content { display: grid; grid-template-columns: 1fr; gap: 2rem; }
+        .about-text { background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05); }
+        body.dark-mode .about-text { background: var(--dark-card); box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2); }
+        .goals { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+        .goal { background: var(--light-color); padding: 1.5rem; border-radius: 10px; border-right: 4px solid var(--primary-color); }
+        body.dark-mode .goal { background: var(--dark-bg); border-right: 4px solid var(--secondary-color); }
+        .goal h3 { color: var(--primary-color); margin-bottom: 0.5rem; }
+        body.dark-mode .goal h3 { color: var(--secondary-color); }
+
+        /* تصميم قسم الأنشطة والبرامج */
+        .activities { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .activity { background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05); transition: var(--transition); }
+        body.dark-mode .activity { background: var(--dark-card); box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2); }
+        .activity:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1); }
+        body.dark-mode .activity:hover { box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4); }
+        .activity-content { padding: 1.5rem; }
+        .activity-content h3 { color: var(--primary-color); margin-bottom: 0.5rem; }
+        body.dark-mode .activity-content h3 { color: var(--secondary-color); }
+        .activity-icon { font-size: 2.5rem; color: var(--secondary-color); text-align: center; padding: 1.5rem; background: var(--light-color); }
+        body.dark-mode .activity-icon { background: var(--dark-bg); }
+
+        /* تصميم قسم الطلاب والفئات */
+        .students-stats { text-align: center; background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05); margin-bottom: 2rem; }
+        body.dark-mode .students-stats { background: var(--dark-card); box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2); }
+        .stats-number { font-size: 3rem; font-weight: 700; color: var(--primary-color); margin: 1rem 0; }
+        body.dark-mode .stats-number { color: var(--secondary-color); }
+        .gender-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+        .gender-stat { background: white; padding: 1.5rem; border-radius: 10px; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05); text-align: center; }
+        body.dark-mode .gender-stat { background: var(--dark-card); box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2); }
+        .gender-stat.male { border-top: 5px solid var(--primary-color); }
+        .gender-stat.female { border-top: 5px solid var(--accent-color); }
+        .gender-stat h3 { margin-bottom: 1rem; }
+
+        /* تصميم قسم التبرع (تكملة) */
+        .donation-content { background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05); max-width: 800px; margin: 0 auto; }
+        body.dark-mode .donation-content { background: var(--dark-card); box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2); }
+        .donation-methods { margin-top: 2rem; }
+        .donation-method { background: var(--light-color); padding: 1.5rem; border-radius: 10px; margin-bottom: 1.5rem; }
+        body.dark-mode .donation-method { background: var(--dark-bg); }
+        .donation-method h3 { color: var(--primary-color); margin-bottom: 1rem; }
+        body.dark-mode .donation-method h3 { color: var(--secondary-color); }
+        .crypto-address { background: white; padding: 1rem; border-radius: 5px; font-family: monospace; word-break: break-all; margin: 1rem 0; border: 1px dashed #ccc; user-select: all; cursor: pointer; }
+        body.dark-mode .crypto-address { background: var(--dark-card); color: var(--dark-text); border: 1px dashed #666; }
+
+        /* تصميم قسم تواصل معنا */
+        .contact-content { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+        @media (max-width: 992px) { .contact-content { grid-template-columns: 1fr; } }
+        .contact-info { background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05); }
+        body.dark-mode .contact-info { background: var(--dark-card); box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2); }
+        .contact-details { margin-top: 1.5rem; }
+        .contact-detail { display: flex; align-items: center; margin-bottom: 1rem; }
+        .contact-detail i { font-size: 1.5rem; color: var(--primary-color); margin-left: 1rem; width: 30px; text-align: center; }
+        body.dark-mode .contact-detail i { color: var(--secondary-color); }
+        .social-links { display: flex; margin-top: 2rem; gap: 1rem; }
+        .social-links a { display: flex; align-items: center; justify-content: center; width: 50px; height: 50px; background: var(--primary-color); color: white; border-radius: 50%; text-decoration: none; font-size: 1.5rem; transition: var(--transition); }
+        .social-links a:hover { transform: translateY(-5px); background: var(--secondary-color); }
+
+        /* قسم متابعة الفعاليات عبر الفيسبوك */
+        .follow-events { background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); color: white; padding: 3rem 0; text-align: center; margin: 3rem 0; }
+        .follow-events h2 { margin-bottom: 1.5rem; }
+        .follow-events p { max-width: 800px; margin: 0 auto 2rem; font-size: 1.1rem; }
+        .fb-follow-btn { display: inline-flex; align-items: center; background: #1877F2; color: white; padding: 12px 25px; border-radius: 50px; text-decoration: none; font-weight: 700; transition: var(--transition); gap: 10px; }
+        .fb-follow-btn i { font-size: 1.2rem; }
+        .fb-follow-btn:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2); }
+    </style>
+</head>
+<body>
+    <!-- الشريط العلوي -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-school"></i>
+                    <span>مدرسة الفرات التعليمية</span>
+                </div>
+                <button class="mobile-menu-btn" aria-label="Toggle Menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <nav id="main-nav">
+                    <ul>
+                        <li><a href="#home" class="nav-link active" data-lang="home">الرئيسية</a></li>
+                        <li><a href="#about" class="nav-link" data-lang="about">من نحن</a></li>
+                        <li><a href="#activities" class="nav-link" data-lang="activities">الأنشطة والبرامج</a></li>
+                        <li><a href="#students" class="nav-link" data-lang="students">الطلاب والفئات</a></li>
+                        <li><a href="#donate" class="nav-link" data-lang="donate">التبرع</a></li>
+                        <li><a href="#contact" class="nav-link" data-lang="contact">تواصل معنا</a></li>
+                    </ul>
+                </nav>
+                 <div class="header-controls">
+                    <button class="language-btn" id="languageToggle">
+                        <i class="fas fa-globe"></i>
+                        <span>English</span>
+                    </button>
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                        <span id="themeToggleText">الوضع الداكن</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- الصفحة الرئيسية -->
+        <section id="home" class="active">
+            <div class="hero">
+                <div class="container">
+                    <h1 data-lang="heroTitle">مرحباً بكم في مدرسة الفرات التعليمية</h1>
+                    <p data-lang="heroText">نحن نقدم بيئة تعليمية متميزة تركز على تنمية المواهب ودعم الطلاب نفسياً وأكاديمياً لبناء مستقبل مشرق.</p>
+                    <a href="#contact" class="btn nav-link" data-lang="contactBtn">تواصل معنا</a>
+                </div>
+            </div>
+            
+            <div class="container">
+                <h2 class="section-title" data-lang="whyUs">لماذا تختار مدرستنا؟</h2>
+                
+                <div class="features">
+                    <div class="feature-card">
+                        <i class="fas fa-graduation-cap"></i>
+                        <h3 data-lang="feature1Title">تعليم متميز</h3>
+                        <p data-lang="feature1Text">نقدم تعليماً أكاديمياً عالي الجودة لضمان مستقبل مشرق لطلابنا.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <i class="fas fa-heart"></i>
+                        <h3 data-lang="feature2Title">دعم نفسي</h3>
+                        <p data-lang="feature2Text">برامج الدعم النفسي والاجتماعي لضمان بيئة تعليمية صحية.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <i class="fas fa-paint-brush"></i>
+                        <h3 data-lang="feature3Title">أنشطة متنوعة</h3>
+                        <p data-lang="feature3Text">أنشطة فنية ورياضية وإبداعية لاكتشاف وتنمية مواهب الطلاب.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="follow-events">
+                <div class="container">
+                    <h2 data-lang="followEvents">تابع أحدث فعالياتنا على فيسبوك</h2>
+                    <p data-lang="followEventsText">يمكنكم متابعة كل جديد عن أنشطتنا وفعالياتنا من خلال صفحتنا على فيسبوك.</p>
+                    <a href="https://www.facebook.com/share/1CFQLRyPuG/" class="fb-follow-btn" target="_blank" rel="noopener noreferrer">
+                        <i class="fab fa-facebook-f"></i> <span data-lang="followUs">تابعنا على فيسبوك</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم من نحن -->
+        <section id="about">
+            <div class="container">
+                <h2 class="section-title" data-lang="aboutTitle">من نحن</h2>
+                <div class="about-content">
+                    <div class="about-text">
+                        <p data-lang="aboutText1">مدرسة الفرات التعليمية هي مؤسسة تربوية تعليمية تهدف إلى تقديم خدمات تعليمية متميزة للطلاب في بيئة آمنة ومحفزة، مع التركيز على رفع المستوى التعليمي والدعم النفسي والاجتماعي وتنمية المواهب وتعويض الفاقد التعليمي.</p>
+                        <h3 data-lang="ourGoals" style="margin-top: 2rem;">أهدافنا</h3>
+                        <div class="goals">
+                            <div class="goal"><h3 data-lang="goal1Title">رفع المستوى التعليمي</h3><p data-lang="goal1Text">نعمل على تحسين المستوى الأكاديمي للطلاب من خلال مناهج متطورة وطرق تدريس حديثة.</p></div>
+                            <div class="goal"><h3 data-lang="goal2Title">الدعم النفسي</h3><p data-lang="goal2Text">نقدم برامج الدعم النفسي والاجتماعي لمساعدة الطلاب على تجاوز التحديات والصعوبات.</p></div>
+                            <div class="goal"><h3 data-lang="goal3Title">تنمية المواهب</h3><p data-lang="goal3Text">نساعد الطلاب على اكتشاف مواهبهم وتطويرها من خلال برامج وأنشطة متخصصة.</p></div>
+                            <div class="goal"><h3 data-lang="goal4Title">تعويض الفاقد التعليمي</h3><p data-lang="goal4Text">نعمل على سد الفجوات التعليمية الناتجة عن الظروف الصعبة التي مر بها الطلاب.</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم الأنشطة والبرامج -->
+        <section id="activities">
+            <div class="container">
+                <h2 class="section-title" data-lang="activitiesTitle">الأنشطة والبرامج</h2>
+                <div class="activities">
+                    <div class="activity"><div class="activity-icon"><i class="fas fa-book"></i></div><div class="activity-content"><h3 data-lang="activity1Title">التعليم الأكاديمي</h3><p data-lang="activity1Text">مناهج تعليمية متكاملة تركز على المواد الأساسية وتطوير المهارات التعليمية.</p></div></div>
+                    <div class="activity"><div class="activity-icon"><i class="fas fa-hands-helping"></i></div><div class="activity-content"><h3 data-lang="activity2Title">الدعم النفسي</h3><p data-lang="activity2Text">جلسات دعم فردية وجماعية لمساعدة الطلاب على تجاوز الصعوبات النفسية.</p></div></div>
+                    <div class="activity"><div class="activity-icon"><i class="fas fa-palette"></i></div><div class="activity-content"><h3 data-lang="activity3Title">الأنشطة الفنية</h3><p data-lang="activity3Text">برامج الرسم والأغاني والدبكة والفنون الإبداعية المختلفة.</p></div></div>
+                    <div class="activity"><div class="activity-icon"><i class="fas fa-running"></i></div><div class="activity-content"><h3 data-lang="activity4Title">الأنشطة الرياضية</h3><p data-lang="activity4Text">أنشطة رياضية متنوعة لتعزيز الصحة البدنية والعمل الجماعي.</p></div></div>
+                    <div class="activity"><div class="activity-icon"><i class="fas fa-lightbulb"></i></div><div class="activity-content"><h3 data-lang="activity5Title">تنمية الإبداع</h3><p data-lang="activity5Text">ورش عمل وأنشطة لتنمية التفكير الإبداعي وحل المشكلات.</p></div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم الطلاب والفئات -->
+        <section id="students">
+            <div class="container">
+                <h2 class="section-title" data-lang="studentsTitle">الطلاب والفئات</h2>
+                <div class="students-stats"><h3 data-lang="totalStudents">إجمالي عدد الطلبة</h3><div class="stats-number">273</div><p data-lang="studentsAge">طالب وطالبة من الفئة العمرية 6-12 سنة</p></div>
+                <div class="gender-stats">
+                    <div class="gender-stat male"><h3 data-lang="maleStudents">الطلاب الذكور</h3><div class="stats-number">140</div><p data-lang="student">طالب</p></div>
+                    <div class="gender-stat female"><h3 data-lang="femaleStudents">الطالبات الإناث</h3><div class="stats-number">133</div><p data-lang="studentFemale">طالبة</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم التبرع -->
+        <section id="donate">
+            <div class="container">
+                <h2 class="section-title" data-lang="donateTitle">ادعم مدرستنا</h2>
+                <div class="donation-content">
+                    <p data-lang="donateText1">يمكنك دعم مدرسة الفرات التعليمية والمساهمة في استمرار برامجنا وأنشطتنا من خلال التبرع. كل تبرع يساعدنا على تقديم تعليم أفضل ودعم أكثر شمولاً لطلابنا.</p>
+                    <div class="donation-qr">
+                        <h3 data-lang="donateQR">تبرع عبر مسح رمز الاستجابة السريعة</h3>
+                        <p data-lang="donateQRText">امسح الرمز أدناه للتبرع مباشرة عبر محفظة العملات المشفرة.</p>
+                        <div class="qr-grid">
+                            <div class="qr-item"><h4>USDT (TRC20)</h4><div class="qr-code" id="qrcode-usdt"></div><p class="qr-desc">0xeed2da80...4afd009a</p></div>
+                            <div class="qr-item"><h4>Bitcoin</h4><div class="qr-code" id="qrcode-btc"></div><p class="qr-desc">bc1q5c8cne...p0lpnv28h</p></div>
+                        </div>
+                    </div>
+                    <div class="donation-methods">
+                        <div class="donation-method"><h3 data-lang="donateUSDT">التبرع عبر USDT</h3><p data-lang="donateUSDTText">يمكنك التبرع بعملة USDT إلى العنوان التالي:</p><div class="crypto-address" title="انقر للنسخ">0xeed2da80a6af0bc744bcda6645ea3b894afd009a</div></div>
+                        <div class="donation-method"><h3 data-lang="donateBitcoin">التبرع عبر Bitcoin</h3><p data-lang="donateBitcoinText">يمكنك التبرع بعملة Bitcoin إلى العنوان التالي:</p><div class="crypto-address" title="انقر للنسخ">bc1q5c8cnefys6uu5ncdgkvylfpdnd6n4p0lpnv28h</div></div>
+                    </div>
+                    <p style="text-align:center;" data-lang="donateThanks">شكراً لدعمكم وتعاونكم في بناء مستقبل أفضل لأطفالنا.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم تواصل معنا -->
+        <section id="contact">
+            <div class="container">
+                <h2 class="section-title" data-lang="contactTitle">تواصل معنا</h2>
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <h3 data-lang="contactInfo">معلومات التواصل</h3>
+                        <div class="contact-details">
+                            <div class="contact-detail"><i class="fas fa-map-marker-alt"></i><span data-lang="address">دير البلح – المشاعلة – شارع أول</span></div>
+                            <div class="contact-detail"><i class="fas fa-phone"></i><span><a href="tel:0597088677" style="color: inherit; text-decoration: none;">0597088677</a></span></div>
+                            <div class="contact-detail"><i class="fas fa-envelope"></i><span><a href="mailto:mohammadalkurd853@gmail.com" style="color: inherit; text-decoration: none;">mohammadalkurd853@gmail.com</a></span></div>
+                        </div>
+                        <div class="social-links">
+                            <a href="https://www.facebook.com/share/1CFQLRyPuG/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        </div>
+                    </div>
+                    <div class="map-container">
+                         <!-- ملاحظة: يجب استبدال هذا الرابط برابط الخريطة الصحيح للمدرسة -->
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d27283.42596593539!2d34.33166444153549!3d31.4206031782298!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14fd81622f673565%3A0x9591461f7481f13a!2sDeir%20al-Balah!5e0!3m2!1sen!2sps!4v1725821213346!5m2!1sen!2sps" 
+                         width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="موقع المدرسة على خرائط جوجل"></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- الفوتر -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 data-lang="schoolName">مدرسة الفرات التعليمية</h3>
+                    <p data-lang="schoolDesc">مؤسسة تربوية تعليمية تهدف إلى تقديم خدمات تعليمية متميزة للطلاب في بيئة آمنة ومحفزة.</p>
+                </div>
+                <div class="footer-section">
+                    <h3 data-lang="quickLinks">روابط سريعة</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home" class="nav-link" data-lang="home">الرئيسية</a></li>
+                        <li><a href="#about" class="nav-link" data-lang="about">من نحن</a></li>
+                        <li><a href="#activities" class="nav-link" data-lang="activities">الأنشطة والبرامج</a></li>
+                        <li><a href="#donate" class="nav-link" data-lang="donate">التبرع</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3 data-lang="contactInfo">معلومات التواصل</h3>
+                    <ul class="footer-links" style="list-style: none;">
+                        <li data-lang="address"><i class="fas fa-map-marker-alt"></i> دير البلح – المشاعلة – شارع أول</li>
+                        <li><i class="fas fa-phone"></i> 0597088677</li>
+                        <li><i class="fas fa-envelope"></i> mohammadalkurd853@gmail.com</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3 data-lang="followUs">تابعنا</h3>
+                    <p data-lang="followEventsText">لمشاهدة أحدث فعالياتنا وأنشطتنا.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/share/1CFQLRyPuG/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p data-lang="copyright">جميع الحقوق محفوظة © 2025 مدرسة الفرات التعليمية</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // --- 1. تعريف العناصر والمتغيرات الأساسية ---
+        const navLinks = document.querySelectorAll('.nav-link');
+        const sections = document.querySelectorAll('main section');
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const mainNav = document.getElementById('main-nav');
+        const languageToggle = document.getElementById('languageToggle');
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = themeToggle.querySelector('i');
+        const themeToggleText = document.getElementById('themeToggleText');
+        const originalTexts = {};
+        let currentLanguage = 'ar';
+
+        // --- 2. بيانات الترجمة ---
+        const englishTexts = {
+            'home': 'Home', 'about': 'About Us', 'activities': 'Activities', 'students': 'Students', 'donate': 'Donate', 'contact': 'Contact Us',
+            'heroTitle': 'Welcome to Furat Educational School', 'heroText': 'We provide a distinguished educational environment focused on talent development and psychological and academic support for students to build a bright future.', 'contactBtn': 'Contact Us',
+            'whyUs': 'Why Choose Our School?', 'feature1Title': 'Distinguished Education', 'feature1Text': 'We provide high-quality academic education to ensure a bright future for our students.', 'feature2Title': 'Psychological Support', 'feature2Text': 'Psychological and social support programs to ensure a healthy educational environment.', 'feature3Title': 'Various Activities', 'feature3Text': 'Artistic, sports, and creative activities to discover and develop students\' talents.',
+            'followEvents': 'Follow Our Latest Events on Facebook', 'followEventsText': 'You can follow all updates about our activities and events through our Facebook page.', 'followUs': 'Follow us on Facebook',
+            'aboutTitle': 'About Us', 'aboutText1': 'Furat Educational School is an educational institution aiming to provide distinguished services to students in a safe and stimulating environment, focusing on raising the educational level, providing psychological and social support, developing talents, and compensating for educational loss.',
+            'ourGoals': 'Our Goals', 'goal1Title': 'Raising Educational Level', 'goal1Text': 'We work to improve students\' academic levels through advanced curricula and modern teaching methods.', 'goal2Title': 'Psychological Support', 'goal2Text': 'We offer programs to help students overcome psychological challenges and difficulties.', 'goal3Title': 'Talent Development', 'goal3Text': 'We help students discover and develop their talents through specialized programs and activities.', 'goal4Title': 'Compensating for Educational Loss', 'goal4Text': 'We work to bridge educational gaps resulting from the difficult circumstances students have faced.',
+            'activitiesTitle': 'Activities & Programs', 'activity1Title': 'Academic Education', 'activity1Text': 'Integrated curricula focusing on core subjects and developing educational skills.', 'activity2Title': 'Psychological Support', 'activity2Text': 'Individual and group support sessions to help students overcome psychological difficulties.', 'activity3Title': 'Artistic Activities', 'activity3Text': 'Programs for drawing, singing, dabke, and various creative arts.', 'activity4Title': 'Sports Activities', 'activity4Text': 'Various sports activities to promote physical health and teamwork.', 'activity5Title': 'Creativity Development', 'activity5Text': 'Workshops and activities to foster creative thinking and problem-solving.',
+            'studentsTitle': 'Students & Categories', 'totalStudents': 'Total Number of Students', 'studentsAge': 'students aged 6-12 years old.', 'maleStudents': 'Male Students', 'femaleStudents': 'Female Students', 'student': 'student', 'studentFemale': 'student',
+            'donateTitle': 'Support Our School', 'donateText1': 'You can support Furat Educational School and contribute to the continuation of our programs and activities by donating. Every donation helps us provide better education and more comprehensive support to our students.', 'donateQR': 'Donate by Scanning the QR Code', 'donateQRText': 'Scan the code below to donate directly via your crypto wallet.', 'donateUSDT': 'Donate via USDT', 'donateUSDTText': 'You can donate USDT to the following address:', 'donateBitcoin': 'Donate via Bitcoin', 'donateBitcoinText': 'You can donate Bitcoin to the following address:', 'donateThanks': 'Thank you for your support and cooperation in building a better future for our children.',
+            'contactTitle': 'Contact Us', 'contactInfo': 'Contact Information', 'address': 'Deir al-Balah - Al-Masha\'ala - First Street',
+            'schoolName': 'Furat Educational School', 'schoolDesc': 'An educational institution aiming to provide distinguished educational services to students in a safe and stimulating environment.', 'quickLinks': 'Quick Links',
+            'copyright': 'All rights reserved © 2025 Furat Educational School'
+        };
+
+        // تخزين النصوص العربية الأصلية
+        document.querySelectorAll('[data-lang]').forEach(el => {
+            originalTexts[el.dataset.lang] = el.innerHTML;
+        });
+
+        // --- 3. الوظائف ---
+        
+        // وظيفة إظهار القسم المحدد
+        function showSection(targetId) {
+            const sectionId = targetId.startsWith('#') ? targetId.substring(1) : targetId;
+            let sectionFound = false;
+            sections.forEach(section => {
+                if (section.id === sectionId) {
+                    section.classList.add('active');
+                    sectionFound = true;
+                } else {
+                    section.classList.remove('active');
+                }
+            });
+            if (mainNav.classList.contains('show')) {
+                mainNav.classList.remove('show');
+            }
+            if (sectionFound) {
+                 window.history.pushState(null, null, `#${sectionId}`);
+            }
+        }
+        
+        // وظيفة تحديث نص زر الوضع الداكن
+        function updateThemeButtonText() {
+            const isDark = document.body.classList.contains('dark-mode');
+            if (currentLanguage === 'ar') {
+                themeToggleText.textContent = isDark ? 'الوضع الفاتح' : 'الوضع الداكن';
+            } else {
+                themeToggleText.textContent = isDark ? 'Light Mode' : 'Dark Mode';
+            }
+        }
+
+        // وظيفة تطبيق المظهر (داكن/فاتح)
+        function applyTheme(isDark) {
+            document.body.classList.toggle('dark-mode', isDark);
+            themeIcon.className = isDark ? 'fas fa-sun' : 'fas fa-moon';
+            localStorage.setItem('darkMode', isDark ? 'enabled' : 'disabled');
+            updateThemeButtonText();
+        }
+
+        // --- 4. تفعيل الروابط والأزرار ---
+
+        // التنقل بين الصفحات
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                showSection(link.getAttribute('href'));
+            });
+        });
+
+        // تفعيل الرابط النشط عند التمرير (Scrollspy)
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.getAttribute('id');
+                    document.querySelectorAll('.nav-link.active').forEach(link => link.classList.remove('active'));
+                    const activeLink = document.querySelector(`.nav-link[href="#${id}"]`);
+                    if(activeLink) activeLink.classList.add('active');
+                }
+            });
+        }, { rootMargin: '-30% 0px -70% 0px' });
+        sections.forEach(section => observer.observe(section));
+
+        // قائمة الهواتف المحمولة
+        mobileMenuBtn.addEventListener('click', () => mainNav.classList.toggle('show'));
+        document.addEventListener('click', (e) => {
+            if (!mainNav.contains(e.target) && !mobileMenuBtn.contains(e.target) && window.innerWidth < 768) {
+                mainNav.classList.remove('show');
+            }
+        });
+
+        // تبديل اللغة
+        languageToggle.addEventListener('click', () => {
+            currentLanguage = (currentLanguage === 'ar') ? 'en' : 'ar';
+            document.documentElement.lang = currentLanguage;
+            document.documentElement.dir = (currentLanguage === 'ar') ? 'rtl' : 'ltr';
+
+            languageToggle.querySelector('span').textContent = (currentLanguage === 'ar') ? 'English' : 'العربية';
+            document.querySelector('.logo span').textContent = (currentLanguage === 'ar') ? 'مدرسة الفرات التعليمية' : 'Furat Educational School';
+            
+            document.querySelectorAll('[data-lang]').forEach(el => {
+                const key = el.dataset.lang;
+                el.innerHTML = (currentLanguage === 'en' && englishTexts[key]) ? englishTexts[key] : originalTexts[key];
+            });
+            updateThemeButtonText(); // تحديث نص زر المظهر بعد تغيير اللغة
+        });
+
+        // تبديل الوضع الداكن
+        themeToggle.addEventListener('click', () => {
+            applyTheme(!document.body.classList.contains('dark-mode'));
+        });
+        
+        // --- 5. وظائف إضافية ---
+        
+        // إنشاء رموز QR الحقيقية
+        try {
+            const usdtAddress = '0xeed2da80a6af0bc744bcda6645ea3b894afd009a';
+            const btcAddress = 'bc1q5c8cnefys6uu5ncdgkvylfpdnd6n4p0lpnv28h';
+            new QRCode(document.getElementById("qrcode-usdt"), { text: usdtAddress, width: 130, height: 130, colorDark: "#000", colorLight: "#fff", correctLevel: QRCode.CorrectLevel.H });
+            new QRCode(document.getElementById("qrcode-btc"), { text: btcAddress, width: 130, height: 130, colorDark: "#000", colorLight: "#fff", correctLevel: QRCode.CorrectLevel.H });
+        } catch (error) {
+            console.error("Failed to generate QR codes:", error);
+            document.getElementById("qrcode-usdt").innerHTML = "QR Code Error";
+            document.getElementById("qrcode-btc").innerHTML = "QR Code Error";
+        }
+        
+        // نسخ عنوان المحفظة
+        document.querySelectorAll('.crypto-address').forEach(addressEl => {
+            addressEl.addEventListener('click', () => {
+                navigator.clipboard.writeText(addressEl.textContent).then(() => {
+                    const originalTitle = addressEl.title;
+                    addressEl.title = "تم النسخ!";
+                    setTimeout(() => { addressEl.title = originalTitle; }, 2000);
+                }).catch(err => console.error('Failed to copy text: ', err));
+            });
+        });
+
+        // --- 6. الإعداد الأولي عند تحميل الصفحة ---
+        const initialSection = window.location.hash || '#home';
+        showSection(initialSection);
+
+        applyTheme(localStorage.getItem('darkMode') === 'enabled');
+    });
+    </script>
+</body>
+</html>
+
